@@ -57,8 +57,6 @@ recursively_include(package_data, 'pythonforandroid/bootstraps',
                     ['sdl-config', ])
 recursively_include(package_data, 'pythonforandroid/bootstraps/webview',
                     ['*.html', ])
-recursively_include(package_data, 'pythonforandroid',
-                    ['liblink', 'biglink', 'liblink.sh'])
 
 with open(join(dirname(__file__), 'README.md'),
           encoding="utf-8",

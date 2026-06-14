@@ -640,8 +640,8 @@ class Recipe(metaclass=RecipeMeta):
         (the default) all builds for all archs are deleted.
 
         By default, this just deletes the main build dir. If the
-        recipe has e.g. object files biglinked, or .so files stored
-        elsewhere, you should override this method.
+        recipe has e.g. .so files stored elsewhere, you should
+        override this method.
 
         This method is intended for testing purposes, it may have
         strange results. Rebuild everything if this seems to happen.
@@ -1217,16 +1217,10 @@ class CythonRecipe(PythonRecipe):
 
         env['LDSHARED'] = env['CC'] + ' -shared'
         # shprint(sh.whereis, env['LDSHARED'], _env=env)
-        env['LIBLINK'] = 'NOTNONE'
-        if self.ctx.copy_libs:
-            env['COPYLIBS'] = '1'
 
-        # Every recipe uses its own liblink path, object files are
-        # collected and biglinked later
-        liblink_path = join(self.get_build_container_dir(arch.arch),
-                            'objects_{}'.format(self.name))
-        env['LIBLINK_PATH'] = liblink_path
-        ensure_dir(liblink_path)
+        # LIBLINK is a non-empty marker some packages' setup.py check to detect
+        # an Android cross-compile; it is unrelated to the removed liblink tool.
+        env['LIBLINK'] = 'NOTNONE'
 
         return env
 

@@ -1,6 +1,5 @@
 
 from pythonforandroid.recipe import PythonRecipe
-from os.path import join
 
 
 class ZopeRecipe(PythonRecipe):
@@ -13,10 +12,10 @@ class ZopeRecipe(PythonRecipe):
     def get_recipe_env(self, arch):
         env = super().get_recipe_env(arch)
 
-        # These are in the old zope recipe but seem like they shouldn't actually be necessary
+        # This is in the old zope recipe but seems like it shouldn't actually
+        # be necessary
         env['LDFLAGS'] = env['LDFLAGS'] + ' -L{}'.format(
             self.ctx.get_libs_dir(arch.arch))
-        env['LDSHARED'] = join(self.ctx.root_dir, 'tools', 'liblink')
         return env
 
     def postbuild_arch(self, arch):
@@ -26,5 +25,3 @@ class ZopeRecipe(PythonRecipe):
 
 
 recipe = ZopeRecipe()
-
-# FIXME: @mirko liblink & LD

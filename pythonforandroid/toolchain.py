@@ -382,12 +382,6 @@ class ToolchainCL:
             help=('The java build tool to use when packaging the APK, defaults '
                   'to automatically selecting an appropriate tool.'))
 
-        add_boolean_option(
-            generic_parser, ['copy-libs'],
-            default=False,
-            description='Copy libraries instead of using biglink (Android 4.3+)'
-        )
-
         self._read_configuration()
 
         subparsers = parser.add_subparsers(dest='subparser_name',
@@ -681,7 +675,6 @@ class ToolchainCL:
         self._archs = args.arch
 
         self.ctx.local_recipes = realpath(args.local_recipes)
-        self.ctx.copy_libs = args.copy_libs
 
         self.ctx.activity_class_name = args.activity_class_name
         self.ctx.service_class_name = args.service_class_name
