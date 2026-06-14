@@ -213,6 +213,14 @@ class Bootstrap:
         rmdir(self.dist_dir)
         shprint(sh.cp, '-r', self.build_dir, self.dist_dir)
 
+        # The Gradle build packages the pre-compiled .so libraries from libs/
+        # (jniLibs.srcDir in build.tmpl.gradle) and never re-compiles the C/C++
+        # sources, so the ndk-build inputs (jni/) and its intermediates (obj/)
+        # are redundant in the distribution. Remove them to keep the dist
+        # smaller and its structure clearer; this does not affect the APK.
+        for redundant_dir in ('jni', 'obj'):
+            rmdir(join(self.dist_dir, redundant_dir))
+
         with current_directory(self.dist_dir):
             with open('local.properties', 'w') as fileh:
                 fileh.write('sdk.dir={}'.format(self.ctx.sdk_dir))

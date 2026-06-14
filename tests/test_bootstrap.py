@@ -469,6 +469,15 @@ class GenericBootstrapTest(BaseClassSetupBootstrap):
             self.ctx.python_recipe.create_python_bundle.call_args_list,
         )
 
+        # The redundant ndk-build input (jni/) and intermediates (obj/) are
+        # pruned from the distribution (Gradle only packages the pre-built
+        # libraries from libs/).
+        for redundant_dir in ("jni", "obj"):
+            self.assertIn(
+                mock.call(os.path.join(bs.dist_dir, redundant_dir)),
+                mock_rmdir.call_args_list,
+            )
+
     @mock.patch("pythonforandroid.bootstrap.shprint")
     @mock.patch("pythonforandroid.bootstrap.glob.glob")
     @mock.patch("pythonforandroid.bootstrap.ensure_dir")
